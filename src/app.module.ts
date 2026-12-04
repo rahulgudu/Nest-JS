@@ -4,6 +4,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { StudentModule } from './student/student.module.js';
+import { UserModule } from './user/user.module.js';
 
 @Module({
   imports: [
@@ -12,6 +13,7 @@ import { StudentModule } from './student/student.module.js';
     }),
     MongooseModule.forRoot(process.env.DATABASE_URL!),
     StudentModule,
+    UserModule,
   ],
   controllers: [AppController],
   providers: [AppService],
