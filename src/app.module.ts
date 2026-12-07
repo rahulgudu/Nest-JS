@@ -6,6 +6,7 @@ import { AppService } from './app.service.js';
 import { StudentModule } from './student/student.module.js';
 import { UserModule } from './user/user.module.js';
 import { EmployeeModule } from './employee/employee.module.js';
+import { ProductModule } from './product/product.module.js';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { EmployeeModule } from './employee/employee.module.js';
     StudentModule,
     UserModule,
     EmployeeModule,
+    ProductModule,
   ],
   controllers: [AppController],
   providers: [AppService],
