@@ -5,6 +5,7 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { StudentModule } from './student/student.module.js';
 import { UserModule } from './user/user.module.js';
+import { EmployeeModule } from './employee/employee.module.js';
 
 @Module({
   imports: [
@@ -14,6 +15,7 @@ import { UserModule } from './user/user.module.js';
     MongooseModule.forRoot(process.env.DATABASE_URL!),
     StudentModule,
     UserModule,
+    EmployeeModule,
   ],
   controllers: [AppController],
   providers: [AppService],
