@@ -15,4 +15,14 @@ export class EmployeesService {
 
         return this.employeeRepository.save(employee);
     }  
+
+    async findAll(): Promise<Employee[]> {
+        return this.employeeRepository.find();
+    }
+
+    async findOne(id: number): Promise<Employee | null> {
+        const employee = await this.employeeRepository.findOneBy({id});
+
+        return employee;
+    }
 }
