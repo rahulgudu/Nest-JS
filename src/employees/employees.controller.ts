@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Post, Put } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Post, Put } from '@nestjs/common';
 import { EmployeesService } from './employees.service.js';
 import { Employee } from './employees.entity.js';
 
@@ -24,5 +24,10 @@ export class EmployeesController {
     @Put(":id")
     async updateEmployee(@Param("id") id: number, @Body() body: Partial<Employee>): Promise<Employee> {
         return this.employeeService.update(id, body);
+    }
+
+    @Delete(":id")
+    async deleteEmployee(@Param("id") id: number): Promise<{message: string}> {
+        return this.employeeService.delete(id);
     }
 }

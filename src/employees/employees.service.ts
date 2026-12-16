@@ -5,37 +5,46 @@ import { Repository } from 'typeorm';
 
 @Injectable()
 export class EmployeesService {
-    constructor(
-        @InjectRepository(Employee)
-        private employeeRepository: Repository<Employee>
-    ) {}
+  constructor(
+    @InjectRepository(Employee)
+    private employeeRepository: Repository<Employee>,
+  ) {}
 
-    async create(employeeData: Partial<Employee>): Promise<Employee> {
-        const employee = this.employeeRepository.create(employeeData);
+  async create(employeeData: Partial<Employee>): Promise<Employee> {
+    const employee = this.employeeRepository.create(employeeData);
 
-        return this.employeeRepository.save(employee);
-    }  
+    return this.employeeRepository.save(employee);
+  }
 
-    async findAll(): Promise<Employee[]> {
-        return this.employeeRepository.find();
+  async findAll(): Promise<Employee[]> {
+    return this.employeeRepository.find();
+  }
+
+  async findOne(id: number): Promise<Employee | null> {
+    const employee = await this.employeeRepository.findOneBy({ id });
+
+    return employee;
+  }
+
+  async update(id: number, updatedData: Partial<Employee>): Promise<Employee> {
+    const employee = await this.employeeRepository.findOneBy({ id });
+
+    if (!employee) {
+      throw new Error('Employee not found');
     }
 
-    async findOne(id: number): Promise<Employee | null> {
-        const employee = await this.employeeRepository.findOneBy({id});
+    const updated = Object.assign(employee, updatedData);
 
-        return employee;
+    return this.employeeRepository.save(updated);
+  }
+
+  async delete(id: number): Promise<{ message: string }> {
+    const result = await this.employeeRepository.delete({ id });
+
+    if (result.affected === 0) {
+      throw new Error('ID donot exist');
     }
 
-    async update(id: number, updatedData: Partial<Employee>): Promise<Employee> {
-        const employee = await this.employeeRepository.findOneBy({id});
-
-        if(!employee) {
-            throw new Error("Employee not found");
-        }
-
-        const updated = Object.assign(employee, updatedData);
-
-        return this.employeeRepository.save(updated);
-
-    }
+    return { message: `Deletion Success` };
+  }
 }
