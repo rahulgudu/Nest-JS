@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Post, Put } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Post, Put, Query } from '@nestjs/common';
 import { EmployeesService } from './employees.service.js';
 import { Employee } from './employees.entity.js';
 
@@ -14,6 +14,14 @@ export class EmployeesController {
     @Get()
     async getAll(): Promise<Employee[]> {
         return this.employeeService.findAll();
+    }
+
+    @Get('search')
+    async searchEmployees(
+        @Query('name') name?: string,
+        @Query("department") department?: string
+    ):Promise<Employee[]> {
+        return this.employeeService.search({name, department});
     }
 
     @Get(':id')

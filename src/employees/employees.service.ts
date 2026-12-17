@@ -47,4 +47,25 @@ export class EmployeesService {
 
     return { message: `Deletion Success` };
   }
+
+  async search(filters: {
+    name?: string;
+    department?: string;
+  }): Promise<Employee[]> {
+    const query = this.employeeRepository.createQueryBuilder('employee');
+
+    if (filters.name) {
+      query.andWhere('employee.name ILIKE :name', {
+        name: `%${filters.name}%`,
+      });
+    }
+    if (filters.department) {
+      query.andWhere('employee.department = :dept', {
+        dept: filters.department, // for fetching exact value
+      });
+    }
+
+    return query.getMany();
+
+  }
 }
