@@ -1,6 +1,7 @@
-import { Body, Controller, Delete, Get, Param, Post, Put, Query } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Post, Put, Query, UseGuards } from '@nestjs/common';
 import { EmployeesService } from './employees.service.js';
 import { Employee } from './employees.entity.js';
+import { SupabaseAuthGuard } from '../auth/supabase-auth/supabase-auth.guard.js';
 
 @Controller('employees')
 export class EmployeesController {
@@ -11,6 +12,7 @@ export class EmployeesController {
         return this.employeeService.create(body);
     }
 
+    @UseGuards(SupabaseAuthGuard)
     @Get()
     async getAll(): Promise<Employee[]> {
         return this.employeeService.findAll();

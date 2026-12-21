@@ -9,6 +9,10 @@ There are no controllers, services, feature modules, or database connections.
 npm ci
 ```
 
+Set `SUPABASE_URL` in `.env` to your Supabase project URL, such as
+`https://your-project-ref.supabase.co`. Use the project's user access token as
+the bearer token for `GET /employees`.
+
 ## Run
 
 ```sh
